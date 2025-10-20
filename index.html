@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Círculos Pulsantes 3D</title>
+  <style>
+    body {
+      margin: 0;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      position: relative;
+      width: 480px;   /* ← Más grande que antes */
+      height: 480px;  /* ← Más grande que antes */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0;
+      border: 3px solid white;  /* ← Borde más grueso */
+      animation: pulse 3.5s linear infinite; /* ← Un poquito más lenta para más elegancia */
+      box-shadow: 0 0 20px rgba(255,255,255,0.3); /* ← Glow sutil */
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(0.2);
+        opacity: 1;
+      }
+      70% {
+        opacity: 0.3;
+      }
+      100% {
+        transform: scale(2.2);  /* ← Escala más grande */
+        opacity: 0;
+      }
+    }
+
+    footer {
+      color: white;
+      position: absolute;
+      bottom: 20px;
+      text-align: center;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="pulseContainer"></div>
+
+  <footer>© Powered By Banxter Dev</footer>
+
+  <script>
+    const container = document.getElementById('pulseContainer');
+    const colors = ['#ff0000','#00ff00','#0000ff','#ffff00','#ff00ff','#00ffff','#ff8800','#8800ff'];
+    const totalRings = 14; // Un poco más de círculos
+
+    for (let i = 0; i < totalRings; i++) {
+      const ring = document.createElement('div');
+      const size = Math.random() * 250 + 100; // ← Círculos más grandes
+      ring.classList.add('ring');
+      ring.style.width = `${size}px`;
+      ring.style.height = `${size}px`;
+      ring.style.border = `3px solid ${colors[Math.floor(Math.random() * colors.length)]}`;
+      ring.style.animationDelay = `${i * 0.35}s`;
+      ring.style.boxShadow = `0 0 25px ${colors[Math.floor(Math.random() * colors.length)]}80`;
+      container.appendChild(ring);
+    }
+  </script>
+</body>
+</html>
